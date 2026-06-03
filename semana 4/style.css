@@ -1,0 +1,164 @@
+/* ==========================================
+   ESTILOS GENERALES — Gestión de Productos
+========================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f0f4ff;
+  color: #1a1a2e;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+/* ENCABEZADO */
+header {
+  background: #4f46e5;
+  color: white;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+header h1 { font-size: 1.6rem; font-weight: 600; }
+header p  { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+/* CONTENEDOR PRINCIPAL */
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* TARJETAS */
+.card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e0e7ff;
+  padding: 1.5rem;
+}
+.card h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: #3730a3; }
+
+/* FORMULARIO */
+.form-group { margin-bottom: 0.85rem; }
+.form-group label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 4px; }
+.form-group input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus { border-color: #4f46e5; }
+
+/* BOTONES */
+.botones-form { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+.btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary   { background: #4f46e5; color: white; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-secondary { background: #e0e7ff; color: #3730a3; }
+.btn-secondary:hover { background: #c7d2fe; }
+.btn-small     { padding: 5px 12px; font-size: 0.8rem; background: #f1f5f9; color: #555; border-radius: 6px; border: none; cursor: pointer; }
+.btn-small:hover { background: #e2e8f0; }
+.btn-danger    { background: #fee2e2; color: #991b1b; }
+.btn-danger:hover { background: #fecaca; }
+.btn-edit      { background: #fef9c3; color: #92400e; }
+.btn-edit:hover { background: #fef08a; }
+
+/* MENSAJES DINÁMICOS (Task 2) */
+.mensaje { padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1rem; }
+.mensaje.exito   { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.mensaje.error   { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+.oculto { display: none !important; }
+
+/* LISTA DE PRODUCTOS (Task 3) */
+.lista-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.lista-header h2 { margin-bottom: 0; }
+
+.badge {
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+#listaProductos { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+#listaProductos li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f8f9ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 8px;
+  animation: fadeIn 0.25s ease;
+}
+
+.info-producto { flex: 1; }
+.info-producto .nombre    { font-weight: 600; font-size: 0.95rem; }
+.info-producto .precio    { color: #4f46e5; font-size: 0.9rem; font-weight: 500; }
+.info-producto .descripcion { color: #777; font-size: 0.82rem; margin-top: 2px; }
+
+.acciones-producto { display: flex; gap: 6px; flex-shrink: 0; }
+.acciones-producto button { padding: 5px 10px; font-size: 0.8rem; border-radius: 6px; border: none; cursor: pointer; }
+
+.mensaje-vacio { text-align: center; color: #aaa; font-size: 0.9rem; padding: 1.5rem 0; }
+
+/* LOG API (Task 5) */
+.log-container {
+  background: #1e1e2e;
+  border-radius: 8px;
+  padding: 1rem;
+  min-height: 120px;
+  max-height: 240px;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+}
+.log-placeholder { color: #555; }
+.log-entry       { color: #a8d8a8; margin-bottom: 4px; }
+.log-entry.error { color: #f28b82; }
+.log-entry.info  { color: #89c4e1; }
+
+/* MODAL (Task 5 — PUT) */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+.modal-contenido {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #e0e7ff;
+}
+.modal-contenido h2 { margin-bottom: 1rem; font-size: 1.1rem; color: #3730a3; }
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

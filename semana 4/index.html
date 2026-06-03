@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Productos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       ENCABEZADO PRINCIPAL
+  ========================================== -->
+  <header>
+    <h1>📦 Gestión de Productos</h1>
+    <p>Módulo 3 — DOM · LocalStorage · Fetch API</p>
+  </header>
+
+  <main>
+
+    <!-- ==========================================
+         TASK 2 — FORMULARIO DE CAPTURA DE DATOS
+         Campos: nombre, precio, descripción
+    ========================================== -->
+    <section class="card" id="seccionFormulario">
+      <h2>Agregar Producto</h2>
+
+      <!-- Mensaje dinámico de éxito o error (Task 2) -->
+      <div id="mensaje" class="mensaje oculto"></div>
+
+      <div class="form-group">
+        <label for="inputNombre">Nombre del producto *</label>
+        <input type="text" id="inputNombre" placeholder="Ej: Laptop HP" maxlength="60" />
+      </div>
+
+      <div class="form-group">
+        <label for="inputPrecio">Precio (USD) *</label>
+        <input type="number" id="inputPrecio" placeholder="Ej: 999.99" min="0" step="0.01" />
+      </div>
+
+      <div class="form-group">
+        <label for="inputDescripcion">Descripción</label>
+        <input type="text" id="inputDescripcion" placeholder="Ej: Procesador i7, 16GB RAM" maxlength="120" />
+      </div>
+
+      <div class="botones-form">
+        <button id="btnAgregar" class="btn btn-primary">➕ Agregar producto</button>
+        <button id="btnSincronizar" class="btn btn-secondary">🔄 Sincronizar con API</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TASK 3 — LISTA DINÁMICA DEL DOM
+         Los <li> se crean dinámicamente con app.js
+    ========================================== -->
+    <section class="card" id="seccionLista">
+      <div class="lista-header">
+        <h2>Lista de Productos</h2>
+        <span id="contadorProductos" class="badge">0 productos</span>
+      </div>
+
+      <!-- Aquí se renderizan los productos (Task 3 y Task 4) -->
+      <ul id="listaProductos"></ul>
+
+      <p id="mensajeVacio" class="mensaje-vacio">No hay productos. ¡Agrega el primero!</p>
+    </section>
+
+    <!-- ==========================================
+         TASK 5 — PANEL DE CONSOLA / LOG API
+         Muestra respuestas del servidor en el DOM
+    ========================================== -->
+    <section class="card" id="seccionLog">
+      <div class="lista-header">
+        <h2>🖥️ Log de API</h2>
+        <button id="btnLimpiarLog" class="btn btn-small">Limpiar</button>
+      </div>
+      <div id="logApi" class="log-container">
+        <p class="log-placeholder">Las respuestas de la API aparecerán aquí...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de edición (Task 5 — PUT) -->
+  <div id="modalEditar" class="modal oculto">
+    <div class="modal-contenido">
+      <h2>✏️ Editar Producto</h2>
+      <input type="hidden" id="editId" />
+      <div class="form-group">
+        <label for="editNombre">Nombre</label>
+        <input type="text" id="editNombre" />
+      </div>
+      <div class="form-group">
+        <label for="editPrecio">Precio</label>
+        <input type="number" id="editPrecio" min="0" step="0.01" />
+      </div>
+      <div class="form-group">
+        <label for="editDescripcion">Descripción</label>
+        <input type="text" id="editDescripcion" />
+      </div>
+      <div class="botones-form">
+        <button id="btnGuardarEdicion" class="btn btn-primary">💾 Guardar cambios</button>
+        <button id="btnCancelarEdicion" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enlace al archivo de lógica (Task 1) -->
+  <script src="story4.js"></script>
+</body>
+</html>
